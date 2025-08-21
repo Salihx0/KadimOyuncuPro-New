@@ -1,0 +1,2 @@
+# KadimOyuncuPro-New
+test plugin

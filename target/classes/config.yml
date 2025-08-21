@@ -1,0 +1,82 @@
+# KadimOyuncu-Pro Eklentisi Yapılandırma Dosyası
+
+# Ayarlar (Settings)
+settings:
+  # true olarak ayarlanırsa, data.yml dosyası her otomatik kaydedildiğinde konsola bilgi mesajı gönderir.
+  # false olarak ayarlanırsa, bu mesaj konsolda görünmez.
+  log-auto-save: true
+  # true olarak ayarlanırsa, gelişmiş ölüm/öldürme logları konsola yazdırılır.
+  # false olarak ayarlanırsa, sadece ilgili log dosyasına kaydedilir.
+  log-kills-to-console: true
+
+# BentoBox Entegrasyonu
+bento-box-integration:
+  enabled: true
+  first-island-command: "lp user {player} parent set oyuncu"
+  log-to-console: false
+
+# YENİ: Oyuncu Sürümüne Göre Komutlar
+# Oyuncular sunucuya belirli bir Minecraft sürümüyle girdiklerinde veya çıktıklarında
+# otomatik olarak komutlar çalıştırmanızı sağlar.
+# {player} değişkeni oyuncu adıyla değiştirilir.
+# BURAYA İSTEDİĞİNİZ KADAR SÜRÜM EKLEYEBİLİRSİNİZ!
+version-based-commands:
+  # Örnek 1: 1.21 sürümüyle girenler için
+  '1.21':
+    join-commands:
+      - "msg {player} &aSunucumuza en güncel sürüm olan 1.21 ile katıldınız!"
+    quit-commands: []
+
+  # Örnek 2: 1.20.6 sürümüyle girenler için
+  '1.20.6':
+    join-commands:
+      - "effect give {player} speed 10 1"
+    quit-commands:
+      - "effect clear {player} speed"
+      
+  # Örnek 3: 1.20.1 sürümüyle girenler için
+  '1.20.1':
+    join-commands:
+      - "lp user {player} permission set fancynpcs.viewnpc.duello"
+      - "msg {player} &a1.20.1 sürümüyle giriş yaptığınız için özel bir yetki kazandınız!"
+    quit-commands:
+      - "lp user {player} permission unset fancynpcs.viewnpc.duello"
+
+  # Örnek 4: 1.19.4 sürümüyle girenler için
+  '1.19.4':
+    join-commands:
+      - "give {player} diamond 5"
+    quit-commands: []
+
+  # Örnek 5: 1.18.2 sürümüyle girenler için
+  '1.18.2':
+    join-commands:
+      - "msg {player} &e1.18.2 sürümüyle bağlandınız. Bu sürümde bazı görsel hatalar olabilir."
+    quit-commands: []
+
+  # Örnek 6: 1.16.5 sürümüyle girenler için
+  '1.16.5':
+    join-commands:
+      - "lp user {player} permission set essentials.fly"
+      - "fly {player} on"
+    quit-commands:
+      - "fly {player} off"
+      - "lp user {player} permission unset essentials.fly"
+
+# KD İlerleme Çubuğu ve Yıldız Ayarları
+kd-progress-bar:
+  total-bars: 10
+  filled-char: '█'
+  empty-char: '░'
+  empty-color: 'GRAY'
+  gradient:
+    - threshold: 0.0
+      color: 'RED'
+    - threshold: 0.2
+      color: 'GOLD'
+    - threshold: 0.4
+      color: 'YELLOW'
+    - threshold: 0.6
+      color: 'GREEN'
+    - threshold: 0.8
+      color: 'DARK_GREEN'
